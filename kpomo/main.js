@@ -8,6 +8,30 @@ var sessionTotal = 0; // seconds for current session
 // state in the user interface.
 function onPageLoad() {
   updateDisplay();
+  loadAppVersion();
+}
+
+// Loads the application version from config.xml and displays it in the
+// footer. A local file request can return status 0 on Kindle, while a local
+// development server returns a regular successful HTTP status.
+function loadAppVersion() {
+  var request = new XMLHttpRequest();
+
+  request.onreadystatechange = function() {
+    if (request.readyState !== 4) return;
+    if (request.status !== 0 && (request.status < 200 || request.status >= 300)) return;
+
+    var config = request.responseXML;
+    if (!config || !config.documentElement) return;
+
+    var version = config.documentElement.getAttribute('version');
+    if (!version) return;
+
+    document.getElementById('app-version').textContent = version;
+  };
+
+  request.open('GET', 'config.xml', true);
+  request.send(null);
 }
 
 // Updates the time display, session label, and progress bar based on the
