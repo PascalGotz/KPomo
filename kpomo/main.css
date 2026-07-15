@@ -40,6 +40,34 @@ h1 {
   font-weight: bold;
 }
 
+#session-label .session-option {
+  padding: 0.2rem 0.5rem;
+  border: 0;
+  background: #fff;
+  color: #999;
+  font: inherit;
+}
+
+#session-label .session-option.selected {
+  color: #000;
+}
+
+#session-label .session-separator {
+  color: #000;
+}
+
+body.running #session-label .session-option {
+  display: none;
+}
+
+body.running #session-label .session-option.selected {
+  display: inline-block;
+}
+
+body.running #session-label .session-separator {
+  display: none;
+}
+
 #progress-bar {
   width: 80%;
   height: 6px;

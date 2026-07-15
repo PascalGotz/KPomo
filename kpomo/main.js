@@ -18,8 +18,11 @@ function updateDisplay() {
   document.getElementById('time-display').textContent =
     (mins < 10 ? '0' + mins : mins) + ':' +
     (secs < 10 ? '0' + secs : secs);
-  // show current session type
-  document.getElementById('session-label').textContent = inBreak ? 'Break' : 'Work';
+  // Mark the current or next session type in the session selector.
+  document.getElementById('work-session-option').className =
+    inBreak ? 'session-option' : 'session-option selected';
+  document.getElementById('break-session-option').className =
+    inBreak ? 'session-option selected' : 'session-option';
   // update progress bar
   var fill = document.getElementById('progress-fill');
   if (sessionTotal > 0) {
@@ -28,6 +31,33 @@ function updateDisplay() {
   } else {
     fill.style.width = '0%';
   }
+}
+
+// Disables the duration inputs and hides the settings while a session is
+// running or paused.
+function disableSettings() {
+  document.getElementById('work-duration').disabled = true;
+  document.getElementById('break-duration').disabled = true;
+  document.body.classList.add('running');
+}
+
+// Enables the duration inputs and makes the settings visible again when a
+// session is reset or completed.
+function enableSettings() {
+  document.getElementById('work-duration').disabled = false;
+  document.getElementById('break-duration').disabled = false;
+  document.body.classList.remove('running');
+}
+
+// Selects which session type should start next. The selection can only be
+// changed while the duration settings are enabled.
+function selectSession(useBreak) {
+  if (document.getElementById('work-duration').disabled) return;
+
+  inBreak = useBreak;
+  remaining = 0;
+  sessionTotal = 0;
+  updateDisplay();
 }
 
 // Starts a new session or resumes a paused session. For a new session, the
@@ -43,10 +73,7 @@ function startTimer() {
     sessionTotal = remaining;
   }
 
-  // disable inputs while timer runs
-  document.getElementById('work-duration').disabled = true;
-  document.getElementById('break-duration').disabled = true;
-  document.body.classList.add('running');
+  disableSettings();
   document.getElementById('start-button').disabled = true;
   document.getElementById('pause-button').disabled = false;
   document.getElementById('reset-button').disabled = false;
@@ -76,10 +103,7 @@ function resetTimer() {
   document.getElementById('pause-button').disabled = true;
   document.getElementById('reset-button').disabled = true;
   updateDisplay();
-  // re-enable settings
-  document.getElementById('work-duration').disabled = false;
-  document.getElementById('break-duration').disabled = false;
-  document.body.classList.remove('running');
+  enableSettings();
 }
 
 // Changes the work or break duration through the plus/minus controls.
@@ -109,10 +133,8 @@ function tick() {
     document.getElementById('start-button').disabled = false;
     document.getElementById('pause-button').disabled = true;
     document.getElementById('reset-button').disabled = true;
-    // session ended; allow settings again
-    document.getElementById('work-duration').disabled = false;
-    document.getElementById('break-duration').disabled = false;
-    document.body.classList.remove('running');
+    enableSettings();
+    updateDisplay();
   }
 }
 
