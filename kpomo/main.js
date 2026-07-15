@@ -4,10 +4,14 @@ var remaining = 0; // seconds
 var inBreak = false;
 var sessionTotal = 0; // seconds for current session
 
+// Called after the HTML page has loaded and renders the timer's initial
+// state in the user interface.
 function onPageLoad() {
   updateDisplay();
 }
 
+// Updates the time display, session label, and progress bar based on the
+// current values of remaining, inBreak, and sessionTotal.
 function updateDisplay() {
   var mins = Math.floor(remaining / 60);
   var secs = remaining % 60;
@@ -26,6 +30,9 @@ function updateDisplay() {
   }
 }
 
+// Starts a new session or resumes a paused session. For a new session, the
+// configured work or break duration is converted to seconds. The controls
+// are then updated and tick is called once per second.
 function startTimer() {
   var workInput = document.getElementById('work-duration');
   var breakInput = document.getElementById('break-duration');
@@ -47,6 +54,8 @@ function startTimer() {
   timer = setInterval(tick, 1000);
 }
 
+// Pauses the running countdown without discarding the remaining time or the
+// current session type. Starting the timer again resumes the session.
 function pauseTimer() {
   clearInterval(timer);
   timer = null;
@@ -55,6 +64,9 @@ function pauseTimer() {
   // keep settings hidden but inputs remain disabled
 }
 
+// Stops the countdown and resets the current session time to zero. The
+// session type (work or break) remains unchanged, and the duration settings
+// are enabled again.
 function resetTimer() {
   clearInterval(timer);
   timer = null;
@@ -70,7 +82,9 @@ function resetTimer() {
   document.body.classList.remove('running');
 }
 
-// helper for +/- controls in settings
+// Changes the work or break duration through the plus/minus controls.
+// which selects the input ("work" or "break"), while delta specifies the
+// amount to add. The duration is limited to a minimum of one minute.
 function changeDuration(which, delta) {
   var el = document.getElementById(which + '-duration');
   if (!el) return;
@@ -79,6 +93,9 @@ function changeDuration(which, delta) {
   el.value = newVal;
 }
 
+// Called by the interval once per second. It decreases the countdown while
+// time remains. When the session ends, it stops the interval, displays a
+// message, and switches between work and break for the next start.
 function tick() {
   if (remaining > 0) {
     remaining--;
@@ -99,12 +116,15 @@ function tick() {
   }
 }
 
-// display transient message similar to KWordle
+// Temporarily displays a message in the #message element. message contains
+// the text to show, while timeout specifies the duration in milliseconds and
+// defaults to 2000 milliseconds when omitted.
 function showMessage(message, timeout) {
   var el = document.getElementById('message');
   if (!el) return;
   el.textContent = message;
   el.style.display = 'block';
+  // Hides the message again after the specified duration.
   setTimeout(function() {
     el.style.display = 'none';
   }, timeout || 2000);
