@@ -5,11 +5,12 @@
    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" />
 </a>
 <br /><br />
-KPomo is a simple Pomodoro focus timer designed for Kindles
+KPomo is a simple Pomodoro focus timer designed for jailbroken Kindle devices.
 
 ## Overview
 
-- 25‑minute work sessions followed by 5‑minute short breaks (configurable in the UI)
+- Configurable work and break sessions
+- Direct selection of the next Work or Break session
 - Start, pause, reset controls
 - Simple countdown display tuned for Kindle screen size
 - No external dependencies: just HTML, CSS and vanilla JavaScript
@@ -25,22 +26,44 @@ KPomo is a simple Pomodoro focus timer designed for Kindles
    of your Kindle.
 4. Safely eject your Kindle.
 5. On the device open the **KPomo** booklet to start the timer.
-6. [Disable screensaver on your Kindle](https://kindlemodding.org/kindle-apps-and-services/) ( If you want , if your timer is big, tho I think the timer should be running in the background even if its on screensaver screen , Idk haven't tested )
-```
-lipc-set-prop com.lab126.powerd preventScreenSaver 1 # Disable screensaver
-```
+6. Optional: adjust **Settings → Device Options → Sleep Timer** so the Kindle
+   remains awake for the desired session length.
+
+Avoid disabling the screensaver permanently unless you understand the battery
+impact. On some firmware versions, doing so may also prevent cover sleep.
 
 ## Usage
 
-1. Tap **Start** to begin a work session (default 25 minutes).
-2. When the work timer ends, an alert is shown and you may tap **Start Break**
-   to begin a short break.
-3. Use **Pause** to pause the countdown or **Reset** to return to the current
+1. Select **Work** or **Break** while the timer is idle.
+2. Adjust the Work and Break durations with the `-` and `+` controls.
+3. Tap **Start** to begin the selected session.
+4. When the timer ends, a notification is shown and the next session type is
+   selected automatically.
+5. Use **Pause** to pause the countdown or **Reset** to return to the current
    session length.
-4. You can adjust durations by editing the values in the center.
-   
+
 ## Development
 
-The code lives entirely in the `kpomo` directory. Modify `main.js` for logic,
-`main.css` for styling and `index.html` for structure. The `config.xml` file makes
-Kindle aware of the booklet and configures the chrome bar.
+The application is a static Web Application Framework (WAF) project:
+
+- `kpomo/main.js` contains timer and UI logic.
+- `kpomo/main.css` contains the Kindle-friendly monochrome layout.
+- `kpomo/index.html` contains the application structure and Kindle chrome
+  integration.
+- `kpomo/config.xml` is the Mesquite application manifest and the single source
+  for the version shown in the footer.
+- `kpomo.sh` installs, registers, and launches the application on the Kindle.
+
+There is no build step. Start a local development server from the repository
+root:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/kpomo/`.
+
+The timer and layout can be tested in a desktop browser. Kindle chrome,
+touch behavior, sleep/background behavior, and e-ink rendering must still be
+verified on a compatible jailbroken Kindle. Keep application JavaScript
+compatible with old WebKit/Safari 5 syntax; use ES5 functions and `var`.

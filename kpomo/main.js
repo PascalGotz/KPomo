@@ -142,8 +142,8 @@ function changeDuration(which, delta) {
 }
 
 // Called by the interval once per second. It decreases the countdown while
-// time remains. When the session ends, it stops the interval, displays a
-// message, and switches between work and break for the next start.
+// time remains. When the session ends, it stops the interval, flashes the
+// page, and switches between work and break for the next start.
 function tick() {
   if (remaining > 0) {
     remaining--;
@@ -151,7 +151,7 @@ function tick() {
   } else {
     clearInterval(timer);
     timer = null;
-    showMessage(inBreak ? 'Break over' : 'Work session complete', 3000);
+    flashCompletion();
     inBreak = !inBreak;
     remaining = 0;
     document.getElementById('start-button').disabled = false;
@@ -160,6 +160,27 @@ function tick() {
     enableSettings();
     updateDisplay();
   }
+}
+
+// Inverts the page three times for one second, with one normal second between
+// flashes. The page always returns to its normal appearance at the end.
+function flashCompletion() {
+  var flashesRemaining = 3;
+
+  function flash() {
+    document.body.classList.add('inverted');
+
+    setTimeout(function() {
+      document.body.classList.remove('inverted');
+      flashesRemaining--;
+
+      if (flashesRemaining > 0) {
+        setTimeout(flash, 1000);
+      }
+    }, 1000);
+  }
+
+  flash();
 }
 
 // Temporarily displays a message in the #message element. message contains
