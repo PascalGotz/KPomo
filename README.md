@@ -1,5 +1,5 @@
 # KPomo
-<img width="auto" height="600" alt="image" src="https://github.com/user-attachments/assets/0422d226-58ab-48d8-ae23-8f1d3766347a" />
+<img width="auto" height="600" alt="KPomo screenshot" src="assets/Screenshot_latest.png" />
 <br /><br />
 <a href="https://ko-fi.com/kurizu" target="_blank">
    <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" />
